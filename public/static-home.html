@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank - Home (Static Version)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .nav {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav a {
+            color: #374151;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+            font-weight: 500;
+        }
+        
+        .nav a:hover,
+        .nav a.active {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .card h2 {
+            color: #1f2937;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-icon {
+            font-size: 1.5rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #b91c1c;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #dc2626;
+            border: 2px solid #dc2626;
+        }
+        
+        .btn-outline:hover {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .list {
+            list-style: none;
+        }
+        
+        .list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .list li:last-child {
+            border-bottom: none;
+        }
+        
+        .status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status.high {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        
+        .status.medium {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status.low {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🩸 Blood Bank</h1>
+        <p>Save Lives, Donate Blood</p>
+    </div>
+    
+    <nav class="nav">
+        <a href="static-home.html" class="active">Home</a>
+        <a href="blood-banks.html">Blood Banks</a>
+        <a href="blood-requests.html">Blood Requests</a>
+        <a href="camps.html">Camps</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Login</a>
+    </nav>
+    
+    <div class="container">
+        <div class="alert success">
+            <strong>Welcome to Blood Bank Dashboard</strong><br>
+            You are successfully logged in. Manage your blood donation activities here.
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h2><span class="card-icon">🔔</span> Recent Notifications</h2>
+                <ul class="list">
+                    <li>✅ Your blood request has been fulfilled</li>
+                    <li>📅 New blood donation camp available</li>
+                    <li>🚨 Emergency blood request in your area</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2><span class="card-icon">🩸</span> Quick Actions</h2>
+                <div>
+                    <a href="blood-requests.html" class="btn">Request Blood</a>
+                    <a href="blood-banks.html" class="btn btn-outline">Find Blood Banks</a>
+                    <a href="camps.html" class="btn btn-outline">View Camps</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><span class="card-icon">🚨</span> Recent Blood Requests</h2>
+            <ul class="list">
+                <li>
+                    <strong>John Smith</strong> - O+ Blood Group
+                    <span class="status high">High Priority</span>
+                </li>
+                <li>
+                    <strong>Maria Garcia</strong> - A- Blood Group
+                    <span class="status medium">Medium Priority</span>
+                </li>
+                <li>
+                    <strong>Robert Johnson</strong> - B+ Blood Group
+                    <span class="status low">Low Priority</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h2><span class="card-icon">💡</span> Health Tips</h2>
+                <ul class="list">
+                    <li>Stay hydrated before donation</li>
+                    <li>Eat iron-rich foods</li>
+                    <li>Get adequate rest</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2><span class="card-icon">📞</span> Emergency Helplines</h2>
+                <ul class="list">
+                    <li>Emergency: <strong>108</strong></li>
+                    <li>Blood Bank: <strong>104</strong></li>
+                    <li>Medical: <strong>102</strong></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><span class="card-icon">⚠️</span> Important Cautions</h2>
+            <ul class="list">
+                <li>Don't donate if you have a cold or flu</li>
+                <li>Wait 56 days between donations</li>
+                <li>Avoid heavy exercise after donation</li>
+                <li>Inform staff of any health conditions</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Simple navigation highlighting
+        document.querySelectorAll('.nav a').forEach(link => {
+            if (link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
